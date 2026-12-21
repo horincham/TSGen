@@ -56,11 +56,10 @@ class AdapterConfig(StrictModel):
 
 
 class StopConfig(StrictModel):
-    max_cycles: int = Field(default=5, ge=1)
+    max_cycles: int | None = Field(default=None, ge=1)
     acquire_on_final_cycle: bool = False
     dft_budget: int = Field(default=1000, ge=1)
     labels_per_cycle: int = Field(default=40, ge=1)
-    patience: int = Field(default=2, ge=1)
     new_species_max: int | None = Field(default=1, ge=0)
     novelty_median_max: float | None = Field(default=0.05, ge=0)
     delta_ff_max: float | None = Field(default=2.0, ge=0)
