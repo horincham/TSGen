@@ -537,7 +537,7 @@ class OuterRunner:
                           ffield=self.state.pop('new_ffield'),pending_task=None)
         if self.cfg.existing_md is not None:
             self._finish('DATASET_UPDATED')
-        elif self.state['cycle'] >= self.cfg.stop.max_cycles:
+        elif self.cfg.stop.max_cycles is not None and self.state['cycle'] >= self.cfg.stop.max_cycles:
             self._finish('MAX_CYCLES')
         else:
             self.state.update(cycle=self.state['cycle']+1,stage='optimize')
